@@ -46,5 +46,55 @@ public class ResourceProvider {
 	
 	@Value("${h2.server.params}")
 	private String[] h2ServerParams;
+
+	public String getJwtSecret() {
+		return jwtSecret;
+	}
+
+	public long getJwtExpiration() {
+		return jwtExpiration;
+	}
+
+	public String getJwtIssuer() {
+		return jwtIssuer;
+	}
+
+	public String getJwtAudience() {
+		return jwtAudience;
+	}
+
+	public String getJwtPrefix() {
+		return jwtPrefix;
+	}
+
+	public String[] getJwtExcludedUrls() {
+		return jwtExcludedUrls;
+	}
+
+	public String getClientUrl() {
+		return clientUrl;
+	}
+
+	public String getClientVerifyParam() {
+		return clientVerifyParam;
+	}
+
+	public long getClientVerifyExpiration() {
+		return clientVerifyExpiration;
+	}
+
+	public String getClientResetParam() {
+		return clientResetParam;
+	}
+
+	public long getClientResetExpiration() {
+		return clientResetExpiration;
+	}
+
+	public String[] getH2ServerParams() {
+		return h2ServerParams;
+	}
+	
+	
 	
 }
