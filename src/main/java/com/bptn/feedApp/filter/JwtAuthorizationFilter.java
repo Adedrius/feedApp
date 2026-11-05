@@ -40,11 +40,6 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 	@Qualifier("handlerExceptionResolver")
 	HandlerExceptionResolver resolver;
 
-	@Override
-	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-	    
-	}
-	
 	private Authentication getAuthentication(String username, HttpServletRequest req) {
          UsernamePasswordAuthenticationToken userPasswordAuthToken = new
                  UsernamePasswordAuthenticationToken(username, null, null);

@@ -1,6 +1,5 @@
 package com.bptn.feedApp.exception;
 
-import org.springframework.boot.web.servlet.error.ErrorController;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -61,7 +60,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RestControllerAdvice
-public class ExceptionHandling implements ErrorController {
+public class ExceptionHandling {
 	
 	final Logger logger = LoggerFactory.getLogger(this.getClass());
 	
