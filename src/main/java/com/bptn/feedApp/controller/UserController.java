@@ -1,6 +1,6 @@
 package com.bptn.feedApp.controller;
 
-import org.springframework.web.bind.annotation.GetMapping; 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -81,5 +81,13 @@ public class UserController {
 		logger.debug("Signing up, username: {}", user.getUsername());
 		
 		return this.userService.signup(user);
+	}
+	
+	@GetMapping("/verify/email")
+	public void verifyEmail() {
+	        
+	    logger.debug("Verifying Email");
+	        
+	    this.userService.verifyEmail();
 	}
 }
