@@ -99,6 +99,19 @@
 		    <artifactId>postgresql</artifactId>
 		    <scope>runtime</scope>
 		</dependency>
+		
+		<!-- Spring Boot Web MVC Testing -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-webmvc-test</artifactId>
+		    <scope>test</scope>
+		</dependency>
+		
+		<!-- Jackson 2 support for existing tests -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-jackson2</artifactId>
+		</dependency>
 
     </dependencies>
 

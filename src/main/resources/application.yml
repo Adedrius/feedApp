@@ -1,3 +1,4 @@
+
 # Tomcat Server
 server:
   port: 8080
@@ -26,7 +27,7 @@ spring:
   # Email Settings
   mail:
     username: teetolu01@gmail.com
-    password: mltn ntse bvbq eiva
+    password: ${MAIL_PASSWORD}
     host: smtp.gmail.com
     port: 587
     protocol: smtp
@@ -71,7 +72,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/feedApp
     username: postgres
-    password: pg123
+    password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 2
 
@@ -86,6 +87,10 @@ spring:
   config:
     activate:
       on-profile: test
+
+  # Jackson 2 Settings
+  jackson:
+    use-jackson2-defaults: true
 
   # Database Settings
   sql:
@@ -125,7 +130,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/feedApp
     username: postgres
-    password: pg123
+    password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 2
 
