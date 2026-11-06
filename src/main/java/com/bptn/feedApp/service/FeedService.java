@@ -18,6 +18,11 @@ import com.bptn.feedApp.jpa.User;
 
 import com.bptn.feedApp.exception.domain.FeedNotFoundException;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import com.bptn.feedApp.domain.PageResponse;
+
 @Service
 public class FeedService {
 	
@@ -46,5 +51,17 @@ public class FeedService {
 
 	    return this.feedRepository.findById(feedId)
 	    .orElseThrow(() -> new FeedNotFoundException(String.format("Feed doesn't exist, %d", feedId)));
+	}
+	
+	public PageResponse<Feed> getUserFeeds(int pageNum, int pageSize) {
+
+		String username = SecurityContextHolder.getContext().getAuthentication().getName();     
+		    
+		User user = this.userRepository.findByUsername(username)
+		                .orElseThrow(()-> new UserNotFoundException(String.format("Username doesn't exist, %s", username)));
+		            
+		Page<Feed> paged = this.feedRepository.findByUser(user, PageRequest.of(pageNum, pageSize, Sort.by("feedId").descending()));
+		    
+		return new PageResponse<Feed>(paged);
 	}
 }
