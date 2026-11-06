@@ -1,6 +1,6 @@
 package com.bptn.feedApp.service;
 
-import org.springframework.stereotype.Service;  
+import org.springframework.stereotype.Service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +28,8 @@ import com.bptn.feedApp.repository.FeedMetaDataRepository;
 import java.util.Optional;
 import com.bptn.feedApp.exception.domain.LikeExistException;
 import com.bptn.feedApp.jpa.FeedMetaData;
+
+import com.bptn.feedApp.exception.domain.FeedNotUserException;
 
 @Service
 public class FeedService {
@@ -122,5 +124,18 @@ public class FeedService {
 	    }
 	        
 	    return this.feedMetaDataRepository.save(newMeta);
+	}
+	
+	public void deleteFeed(int feedId) {
+        
+	    String username = SecurityContextHolder.getContext().getAuthentication().getName();
+	    
+	    Feed feed = this.feedRepository.findById(feedId)            
+	                 .orElseThrow(()-> new FeedNotFoundException(String.format("Feed doesn't exist, %d", feedId)));
+
+	    Optional.of(feed).filter(f -> f.getUser().getUsername().equals(username))
+	                 .orElseThrow(()-> new FeedNotUserException(String.format("Feed doesn't belong to current User, feedId: %d, username: %s", feedId, username)));
+	        
+	    this.feedRepository.delete(feed);
 	}
 }
