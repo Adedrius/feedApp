@@ -1,6 +1,6 @@
 package com.bptn.feedApp.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;  
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,6 +32,7 @@ import org.springframework.http.ResponseEntity;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
+import com.bptn.feedApp.jpa.Profile;
 
 @CrossOrigin(exposedHeaders = "Authorization")
 // REST -> REpresentational State Transfer
@@ -146,5 +147,13 @@ public class UserController {
 	    logger.debug("Updating User Data");
 	        
 	    return this.userService.updateUser(user);
+	}
+	
+	@PostMapping("/update/profile")
+	public User updateUserProfile(@RequestBody Profile profile) {
+	        
+	    logger.debug("Updating User Profile Data, Profile: {}", profile.toString());
+	        
+	    return this.userService.updateUserProfile(profile);
 	}
 }
